@@ -49,3 +49,13 @@ At this point, i tried using `cEF6endvcmQ=` as passphrase but not succeed. But w
 I decoded `cEF6endvcmQ=` from Base64 and revealed the real passphrase.
 
 `pAzzword`
+
+Now we have the passphrase, let's extract the image and submit the flag!
+```Bash
+steghide extract -sf img.jpg
+Enter passphrase: pAzzword
+wrote extracted data to "flag.txt".
+
+cat flag.txt           
+academy{h1dd3n_1n_1m4g3_a2158aa5}
+```
