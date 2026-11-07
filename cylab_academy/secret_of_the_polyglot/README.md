@@ -33,7 +33,7 @@ DECIMAL       HEXADECIMAL     DESCRIPTION
 ```
 Probably there was an image, but i didnt know how to get it.
 At that time, i remembered that Cyberchef has some magic funcs that can extract data (like image) for us, so i tried again with Cyberchef.
-![screenshot](screenshot_of_cyberchef)
+![screenshot](screenshot_of_cyberchef.png)
 
 Okay, we have all we need about this flag
 
