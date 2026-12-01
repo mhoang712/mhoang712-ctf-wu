@@ -1,0 +1,26 @@
+1. Open disk.img with "Disk Image Mounter"
+	Then we will see new devices, which are logical drives we have just mounted
+2. There are 4 partitions. When we use "grep" to catch for "academy" or "cylab", we will have this result:
+
+```
+/run/media/kali/7a00e9da-98f8-4f0f-b257-95edf422d902/home/ctf-player/Code/secrets/note.txt:The CyLab Academy flag format is 'academy{}' where there is some leetspeak phrase in between the curly braces
+```
+3. Using File Explorer, we see only 1 file "note.txt" in that secrets folder. However, if using "ls -la ...../secrets", we will see ".git" folder.
+
+4. Continuing using grep
+
+sudo grep -i flag -r /run/media/kali/7a00e9da-98f8-4f0f-b257-95edf422d902/home/ctf-player/Code/secrets/
+
+/run/media/kali/7a00e9da-98f8-4f0f-b257-95edf422d902/home/ctf-player/Code/secrets/.git/logs/refs/heads/master:0000000000000000000000000000000000000000 3ced9d485766883f3e3d3526f43418b7e6468e1a ctf-player <ctf-player@example.com> 1763542167 +0000 commit (initial): Wrap this phrase in the flag format: g17_1n_7h3_d15k_041217d8
+/run/media/kali/7a00e9da-98f8-4f0f-b257-95edf422d902/home/ctf-player/Code/secrets/.git/logs/HEAD:0000000000000000000000000000000000000000 3ced9d485766883f3e3d3526f43418b7e6468e1a ctf-player <ctf-player@example.com> 1763542167 +0000 commit (initial): Wrap this phrase in the flag format: g17_1n_7h3_d15k_041217d8
+/run/media/kali/7a00e9da-98f8-4f0f-b257-95edf422d902/home/ctf-player/Code/secrets/.git/COMMIT_EDITMSG:Wrap this phrase in the flag format: g17_1n_7h3_d15k_041217d8
+/run/media/kali/7a00e9da-98f8-4f0f-b257-95edf422d902/home/ctf-player/Code/secrets/.git/hooks/fsmonitor-watchman.sample:  # return the fast "everything is dirty" flag to git and do the
+/run/media/kali/7a00e9da-98f8-4f0f-b257-95edf422d902/home/ctf-player/Code/secrets/note.txt:The CyLab Academy flag format is 'academy{}' where there is some leetspeak phrase in between the curly braces
+
+Okay we have this text: 
+"Wrap this phrase in the flag format: g17_1n_7h3_d15k_041217d8"
+
+--> Flag is academy{g17_1n_7h3_d15k_041217d8}
+
+
+https://hackmd.io/community/@r0ss0n3r1xd4t/rkWock22-e?utm_source=community&utm_medium=rec

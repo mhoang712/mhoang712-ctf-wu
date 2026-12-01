@@ -1,0 +1,79 @@
+# Problem
+
+# Write up
+
+First, mount the image file into our computer.
+
+Then, grep for "flag" or "academy" to find where to start
+	--> There are some points relating to git in this dir: /run/media/kali/7a00e9da-98f8-4f0f-b257-95edf422d902/home/ctf-player/Code/secrets/
+Move to that folder. Use git command to open log file of git to determine what happened.
+```bash
+$ git log     
+commit 852b30c418e4161544c86b92cb92a2f8915f61ef (HEAD -> master)
+Author: ctf-player <ctf-player@example.com>
+Date:   Wed Nov 19 09:20:05 2025 +0000
+
+    Remove flag
+
+commit 2a25cc47c382540ecf63a6e97216d7c211d58c0f
+Author: ctf-player <ctf-player@example.com>
+Date:   Wed Nov 19 09:20:05 2025 +0000
+
+    Add flag
+```
+See, at commit `2a25c`, user added add flag, but at commit "852b3", user removed it. 
+Based on git documentation,  `checkout` option will let us back to that working branch, and also restore any work file. 
+
+Because of staying on read-only file system, .git directory needs moving to another directory in our computer to inspect.
+```bash
+┌──(kali㉿kali)-[/run/…/home/ctf-player/Code/secrets]
+└─$ cp -r -t /home/kali/Downloads/Cylab-Forensics_git_1/ . 
+                                                                                                                                                                               
+┌──(kali㉿kali)-[/run/…/home/ctf-player/Code/secrets]
+└─$ cd /home/kali/Downloads/Cylab-Forensics_git_1/        
+                                                                                                                                                                               
+┌──(kali㉿kali)-[~/Downloads/Cylab-Forensics_git_1]
+└─$ ls -la
+total 1048592
+drwxrwxr-x  3 kali kali       4096 Nov 26 23:04 .
+drwxr-xr-x 23 kali kali       4096 Nov 26 22:41 ..
+-rw-rw-r--  1 kali kali 1073741824 Nov 26 22:40 disk.img
+drwxr-xr-x  8 kali kali       4096 Nov 26 23:04 .git
+```
+To restore the flag file user had commited, we need to checkout at that exact commit.
+```bash
+$ git checkout 2a25cc47c382540ecf63a6e97216d7c211d58c0f
+
+Note: switching to '2a25cc47c382540ecf63a6e97216d7c211d58c0f'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 2a25cc4 Add flag
+```
+```bash
+$ ls -la
+total 1048596
+drwxrwxr-x  3 kali kali       4096 Nov 26 23:04 .
+drwxr-xr-x 23 kali kali       4096 Nov 26 22:41 ..
+-rw-rw-r--  1 kali kali 1073741824 Nov 26 22:40 disk.img
+-rw-rw-r--  1 kali kali         31 Nov 26 23:04 flag.txt
+drwxr-xr-x  8 kali kali       4096 Nov 26 23:04 .git
+                                                                                                                                                                               
+┌──(kali㉿kali)-[~/Downloads/Cylab-Forensics_git_1]
+└─$ cat flag.txt                                  
+academy{g17_r3m3mb3r5_d4ddf904}
+```
+Yup, we get it.
