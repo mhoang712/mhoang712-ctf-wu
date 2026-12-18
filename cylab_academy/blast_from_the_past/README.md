@@ -168,3 +168,15 @@ So i continued googling and found this question:
 Oh dear, that question really help me to get through this problem.
 # Flag
 `academy{71m3_7r4v311ng_p1c7ur3_4d2cbfbd}`
+# Some websites that helped me
+[https://manpages.ubuntu.com/manpages/jammy/man1/hexedit.1.html](https://manpages.ubuntu.com/manpages/jammy/man1/hexedit.1.html)
+
+[https://manpages.ubuntu.com/manpages/tenacious/man1/exiftool.1p.html](https://manpages.ubuntu.com/manpages/tenacious/man1/exiftool.1p.html)
+
+[https://stackoverflow.com/questions/78185037/how-to-edit-the-samsung-trailer-tag-timestamp](https://stackoverflow.com/questions/78185037/how-to-edit-the-samsung-trailer-tag-timestamp)
+
+[https://rapidtoolset.com/en/tool/unix-milliseconds-to-yyyy-mm-dd-converter](https://rapidtoolset.com/en/tool/unix-milliseconds-to-yyyy-mm-dd-converter)
+
+[https://unix.stackexchange.com/questions/26205/why-does-unix-time-start-at-1970-01-01](https://unix.stackexchange.com/questions/26205/why-does-unix-time-start-at-1970-01-01)
+
+[https://exiftool.org/TagNames/Samsung.html](https://exiftool.org/TagNames/Samsung.html)
